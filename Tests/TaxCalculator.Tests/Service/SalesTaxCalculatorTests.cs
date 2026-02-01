@@ -1,7 +1,7 @@
-﻿using System.Linq;
-using NUnit.Framework;
+﻿using TaxCalculator.Service;
+using TaxCalculator.Models;
 
-namespace Tests
+namespace TaxCalculator.Tests.Service
 {
     [TestFixture]
     public class SalesTaxCalculatorTests
