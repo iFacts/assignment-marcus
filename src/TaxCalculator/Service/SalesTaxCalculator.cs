@@ -16,6 +16,10 @@ public class SalesTaxCalculator
             {
                 itemTax = item.Price * 0.15m;
             }
+            if (item.IsImported)
+            {
+                itemTax += item.Price * 0.1m;
+            }
             totalTax += itemTax;
             totalPrice += item.Price + itemTax;
 
