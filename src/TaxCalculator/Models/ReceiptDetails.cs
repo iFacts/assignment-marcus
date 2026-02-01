@@ -1,5 +1,5 @@
 ﻿namespace TaxCalculator.Models;
 public record ReceiptDetails(
-    List<ReceiptItem> ReceiptItems, 
+    IReadOnlyList<ReceiptItem> ReceiptItems, 
     decimal SalesTax, 
     decimal Total);

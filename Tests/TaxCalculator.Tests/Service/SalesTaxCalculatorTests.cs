@@ -50,5 +50,21 @@ namespace TaxCalculator.Tests.Service
             Assert.That(receiptDetails.SalesTax, Is.EqualTo(10.97m));
             Assert.That(receiptDetails.Total, Is.EqualTo(78.95m));
         }
+
+        [Test]
+        public void EmptyParameterTest()
+        {
+            var receiptDetails = SalesTaxCalculator.Process();
+            var receiptItems = receiptDetails.ReceiptItems.ToList();
+            Assert.That(receiptItems.Count, Is.EqualTo(0));
+            Assert.That(receiptDetails.SalesTax, Is.EqualTo(0m));
+            Assert.That(receiptDetails.Total, Is.EqualTo(0m));
+        }
+
+        [Test]
+        public void ArgumentNullExceptionTest()
+        {
+            Assert.Throws<ArgumentNullException>(() => SalesTaxCalculator.Process(null));
+        }
     }
 }
